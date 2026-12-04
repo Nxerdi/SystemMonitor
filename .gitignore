@@ -1,0 +1,40 @@
+bin/
+obj/
+publish*/
+dist/
+logs/
+# дистрибутивы стороннего софта, которые скачиваются под задачу
+# (LibreHardwareMonitor для удалённых машин, установщик Inno Setup и т.п.)
+*.zip
+# распакованный LibreHardwareMonitor: чужие бинарники, к проекту не относятся.
+# Нужен для ручных сверок показаний и как remote-источник на других машинах —
+# лежит рядом на диске, но в репозитории ему не место
+LHM/
+# инкрементальный кэш tsc — пересоздаётся сборкой
+*.tsbuildinfo
+*.user
+web/node_modules/
+web/dist/
+src/SystemMonitor/wwwroot/
+.vs/
+.idea/
+.playwright-mcp/
+*.png
+
+# рабочие каталоги инструментов (рабочие деревья агентов, служебные логи Codex)
+.claude/worktrees/
+.codex/
+__pycache__/
+*.pyc
+
+# Local credentials, presets and generated upstream modules
+.env*
+*.token
+*.key
+cli.json
+central.json
+telegram.json
+api-access.json
+telegram-bot-client.json
+server.json
+src/SystemMonitor/Hardware/Native/Pawn/Blobs/*.bin

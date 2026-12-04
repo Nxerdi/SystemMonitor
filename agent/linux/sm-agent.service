@@ -1,0 +1,24 @@
+[Unit]
+Description=System Monitor agent (hardware sensors over HTTP)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/sm-agent/sm-agent.py --host 0.0.0.0 --port 8085
+Restart=always
+RestartSec=5
+
+# Агент только читает /proc и /sys, поэтому работает без root и без записи
+# на диск. Если systemd в дистрибутиве старый и часть директив не поддержана,
+# он их проигнорирует с предупреждением — сервис всё равно запустится.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

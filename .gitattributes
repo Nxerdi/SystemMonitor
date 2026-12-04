@@ -1,0 +1,8 @@
+# Файлы, которые исполняются на Linux, обязаны выгружаться с LF.
+# С CRLF шебанг превращается в "/bin/sh\r" и система отвечает
+# "bad interpreter: No such file or directory", а python3 спотыкается
+# на \r в конце строк. На Windows эти файлы только редактируются.
+*.sh        text eol=lf
+*.py        text eol=lf
+*.service   text eol=lf
+*.desktop    text eol=lf

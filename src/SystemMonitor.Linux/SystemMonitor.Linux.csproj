@@ -1,0 +1,89 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Linux-версия System Monitor: тот же сервер, API, история, тревоги и веб-интерфейс, что у Windows-версии
+       (файлы подключены ссылками из ..\SystemMonitor), но без WinForms/WebView2/трея/LibreHardwareMonitor/PawnIO.
+       Окно — браузер (режим приложения Chromium, если он есть). Платформенные части — в каталоге Platform. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SystemMonitor</RootNamespace>
+    <AssemblyName>systemmonitor</AssemblyName>
+    <Version>2.9.0</Version>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- признак Linux-сборки для #if в общих файлах -->
+    <DefineConstants>$(DefineConstants);SM_LINUX</DefineConstants>
+    <!-- общие файлы приложения не размечены под все платформы: предупреждения CA1416 здесь не нужны -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <!-- у ссылочных файлов обычный путь внутри проекта не нужен -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <!-- публикация: самодостаточный бинарник (в системе .NET ставить не нужно) -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- свои файлы проекта -->
+    <Compile Include="*.cs" />
+    <Compile Include="Central/**/*.cs" />
+    <Compile Include="../SystemMonitor/Services/GpuControlService.cs" Link="Shared/GpuControlService.cs" />
+    <Compile Include="../SystemMonitor/Api/GpuControlEndpoints.cs" Link="Shared/GpuControlEndpoints.cs" />
+    <Compile Include="../SystemMonitor/Hardware/Native/Tuning/*.cs" Link="Shared/Tuning/%(Filename)%(Extension)" />
+    <Compile Include="Platform\**\*.cs" />
+
+    <!-- общее с Windows-версией -->
+    <Compile Include="..\SystemMonitor\Api\ApiEndpoints.cs" Link="Shared\Api\ApiEndpoints.cs" />
+    <Compile Include="..\SystemMonitor\Api\JsonOpts.cs" Link="Shared\Api\JsonOpts.cs" />
+    <Compile Include="..\SystemMonitor\Api\LocalApiGuard.cs" Link="Shared\Api\LocalApiGuard.cs" Condition="Exists('..\SystemMonitor\Api\LocalApiGuard.cs')" />
+    <Compile Include="..\SystemMonitor\Configuration\*.cs" Link="Shared\Configuration\%(Filename)%(Extension)" />
+    <Compile Include="..\SystemMonitor\Models\*.cs" Link="Shared\Models\%(Filename)%(Extension)" />
+    <Compile Include="..\SystemMonitor\Monitoring\*.cs" Link="Shared\Monitoring\%(Filename)%(Extension)" />
+    <Compile Include="..\SystemMonitor\Hardware\IHardwareSource.cs" Link="Shared\Hardware\IHardwareSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\MockHardwareSource.cs" Link="Shared\Hardware\MockHardwareSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\RemoteLhmSource.cs" Link="Shared\Hardware\RemoteLhmSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\RemoteSmSource.cs" Link="Shared\Hardware\RemoteSmSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\SmProtocol.cs" Link="Shared\Hardware\SmProtocol.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\Smart\AtaSmart.cs" Link="Shared\Hardware\Smart\AtaSmart.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\NativeMemory.cs" Link="Shared\Hardware\NativeMemory.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\NetworkMetaKeys.cs" Link="Shared\Hardware\NetworkMetaKeys.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\Linux\**\*.cs" Link="Shared\Hardware\Linux\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\SystemMonitor\Services\AlertEngine.cs" Link="Shared\Services\AlertEngine.cs" />
+    <Compile Include="..\SystemMonitor\Services\AlertService.cs" Link="Shared\Services\AlertService.cs" />
+    <Compile Include="..\SystemMonitor\Services\AppLog.cs" Link="Shared\Services\AppLog.cs" />
+    <Compile Include="..\SystemMonitor\Services\BroadcastService.cs" Link="Shared\Services\BroadcastService.cs" />
+    <Compile Include="..\SystemMonitor\Services\CollectorService.cs" Link="Shared\Services\CollectorService.cs" />
+    <Compile Include="..\SystemMonitor\Services\CumulativeRateTracker.cs" Link="Shared\Services\CumulativeRateTracker.cs" />
+    <Compile Include="..\SystemMonitor\Services\GameModeService.cs" Link="Shared\Services\GameModeService.cs" />
+    <Compile Include="..\SystemMonitor\Services\LanScanner.cs" Link="Shared\Services\LanScanner.cs" />
+    <Compile Include="..\SystemMonitor\Services\PresetStore.cs" Link="Shared\Services\PresetStore.cs" />
+    <Compile Include="..\SystemMonitor\Services\RemoteCollectorService.cs" Link="Shared\Services\RemoteCollectorService.cs" />
+    <Compile Include="..\SystemMonitor\Services\RemoteManagerService.cs" Link="Shared\Services\RemoteManagerService.cs" />
+    <Compile Include="..\SystemMonitor\Services\RuntimeInfo.cs" Link="Shared\Services\RuntimeInfo.cs" />
+    <Compile Include="..\SystemMonitor\Services\SnapshotBus.cs" Link="Shared\Services\SnapshotBus.cs" />
+    <Compile Include="..\SystemMonitor\Services\TabRegistry.cs" Link="Shared\Services\TabRegistry.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SystemMonitor.Linux.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../server/openwrt/sm-port-stats.sh" LogicalName="SystemMonitor.OpenWrt.Script" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <Content Include="../SystemMonitor/wwwroot/**/*" Link="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

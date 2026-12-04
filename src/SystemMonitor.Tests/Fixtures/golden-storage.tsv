@@ -1,0 +1,36 @@
+/nvme/1/temperature/0	Temperature	Composite Temperature	52
+/nvme/1/temperature/1	Temperature	Temperature #1	51.850006103515625
+/nvme/1/temperature/2	Temperature	Temperature #2	52.850006103515625
+/nvme/1/temperature/10	Temperature	Warning Temperature	84
+/nvme/1/temperature/11	Temperature	Critical Temperature	84
+/nvme/1/level/20	Level	Life	94
+/nvme/1/data/21	Data	Data Read	57728
+/nvme/1/data/22	Data	Data Written	44203
+/nvme/1/factor/23	Factor	Power On Count	1394
+/nvme/1/factor/24	Factor	Power On Hours	11270
+/nvme/1/load/30	Load	Used Space	73.60452270507812
+/nvme/1/data/31	Data	Free Space	132.00587463378906
+/nvme/1/data/32	Data	Total Space	500.10784912109375
+/nvme/1/load/51	Load	Read Activity	0
+/nvme/1/load/52	Load	Write Activity	0.6050776243209839
+/nvme/1/load/53	Load	Total Activity	0.6016613245010376
+/nvme/1/throughput/54	Throughput	Read Rate	0
+/nvme/1/throughput/55	Throughput	Write Rate	5561.6103515625
+/nvme/1/level/100	Level	Available Spare	100
+/nvme/1/level/101	Level	Available Spare Threshold	10
+/nvme/1/level/102	Level	Percentage Used	6
+/native/inject/pd/1/0	Load	Disk Activity	0.6059515992180237
+/native/inject/pd/1/1	Data	Capacity	465.8
+/hdd/0/temperature/0	Temperature	Temperature	34
+/hdd/0/factor/23	Factor	Power On Count	344
+/hdd/0/factor/24	Factor	Power On Hours	12291
+/hdd/0/load/30	Load	Used Space	21.605361938476562
+/hdd/0/data/31	Data	Free Space	784.10693359375
+/hdd/0/data/32	Data	Total Space	1000.2048950195312
+/hdd/0/load/51	Load	Read Activity	0
+/hdd/0/load/52	Load	Write Activity	0
+/hdd/0/load/53	Load	Total Activity	0.04678323119878769
+/hdd/0/throughput/54	Throughput	Read Rate	0
+/hdd/0/throughput/55	Throughput	Write Rate	0
+/native/inject/pd/0/0	Load	Disk Activity	0
+/native/inject/pd/0/1	Data	Capacity	931.5

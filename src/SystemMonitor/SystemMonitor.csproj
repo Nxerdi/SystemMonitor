@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- WinExe: при старте с треем консоль не создаётся вовсе и ничего не мелькает.
+         Окно журнала выделяется по требованию из меню трея (Services/ConsoleWindow.cs). -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- для DComp.cs: вызовы IDCompositionDevice2 по индексам vtable (оверлей) -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>SystemMonitor</RootNamespace>
+    <AssemblyName>SystemMonitor</AssemblyName>
+    <Version>2.9.0</Version>
+    <!-- false: WinForms на смену раскладки (Alt+Shift) создаёт CultureInfo по LCID раскладки (0x0409, 0x0419), а в invariant-режиме
+         это CultureNotFoundException и диалог «Unhandled exception». Перехват WM_INPUTLANGCHANGE в формах не спасал: DefWindowProc
+         пересылает сообщение дочернему окну WebView2, а это обычный Control. На Windows данные культур даёт сама ОС (ICU/NLS) — размер
+         не растёт. Форматирование при этом остаётся инвариантным: Program.Main ставит InvariantCulture потокам по умолчанию. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <!-- true: фоновая (background) GC вместо блокирующей — иначе сборка Gen2 останавливает
+         ВСЕ потоки разом, включая STA UI-поток трея/оверлея. Заметно во время игр с
+         высоким Present rate: FpsService.GetSnapshot гоняет тяжёлую агрегацию раз в
+         секунду, пока открыта плитка FPS, и раньше именно это подвешивало весь процесс. -->
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile Condition="'$(Configuration)' == 'Release'">true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- не тащить в publish .xml-документацию пакетов (WebView2 приносит три файла) -->
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <PackageReference Include="System.Management" Version="10.0.2" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.2.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Модули драйвера PawnIO (LGPL-2.1+, см. Blobs/NOTICE.md) — ресурсы "Pawn.<Имя>.bin" -->
+    <EmbeddedResource Include="Hardware\Native\Pawn\Blobs\*.bin" LogicalName="Pawn.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SystemMonitor.Tests" />
+  </ItemGroup>
+
+</Project>
+

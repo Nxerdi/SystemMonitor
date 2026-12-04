@@ -1,0 +1,95 @@
+{
+  "id": 0,
+  "Text": "Sensor",
+  "Min": "Min",
+  "Value": "Value",
+  "Max": "Max",
+  "ImageURL": "",
+  "Children": [
+    {
+      "id": 1,
+      "Text": "sm-linux-test",
+      "Min": "",
+      "Value": "",
+      "Max": "",
+      "ImageURL": "",
+      "Children": [
+        {
+          "id": 2,
+          "Text": "Intel(R) Xeon(R) CPU E5-2670 0 @ 2.60GHz",
+          "Min": "",
+          "Value": "",
+          "Max": "",
+          "HardwareId": "/intelcpu/0",
+          "Children": [
+            { "id": 3, "Text": "CPU Total", "Min": "", "Max": "", "Value": "7.5 %", "RawValue": "7.5", "SensorId": "/intelcpu/0/load/0", "Type": "Load", "Children": [] },
+            { "id": 4, "Text": "CPU Core #1", "Min": "", "Max": "", "Value": "12.0 %", "RawValue": "12.0", "SensorId": "/intelcpu/0/load/1", "Type": "Load", "Children": [] },
+            { "id": 5, "Text": "CPU Core #1", "Min": "", "Max": "", "Value": "2600.0 MHz", "RawValue": "2600.0", "SensorId": "/intelcpu/0/clock/0", "Type": "Clock", "Children": [] },
+            { "id": 6, "Text": "CPU Core #2", "Min": "", "Max": "", "Value": "3.0 %", "RawValue": "3.0", "SensorId": "/intelcpu/0/load/2", "Type": "Load", "Children": [] },
+            { "id": 7, "Text": "CPU Core #2", "Min": "", "Max": "", "Value": "1200.0 MHz", "RawValue": "1200.0", "SensorId": "/intelcpu/0/clock/1", "Type": "Clock", "Children": [] },
+            { "id": 8, "Text": "CPU Core #3", "Min": "", "Max": "", "Value": "8.5 %", "RawValue": "8.5", "SensorId": "/intelcpu/0/load/3", "Type": "Load", "Children": [] },
+            { "id": 9, "Text": "CPU Core #3", "Min": "", "Max": "", "Value": "2600.0 MHz", "RawValue": "2600.0", "SensorId": "/intelcpu/0/clock/2", "Type": "Clock", "Children": [] },
+            { "id": 10, "Text": "CPU Core #4", "Min": "", "Max": "", "Value": "6.5 %", "RawValue": "6.5", "SensorId": "/intelcpu/0/load/4", "Type": "Load", "Children": [] },
+            { "id": 11, "Text": "CPU Core #4", "Min": "", "Max": "", "Value": "1800.0 MHz", "RawValue": "1800.0", "SensorId": "/intelcpu/0/clock/3", "Type": "Clock", "Children": [] },
+            { "id": 12, "Text": "CPU Package", "Min": "", "Max": "", "Value": "41.0 °C", "RawValue": "41.0", "SensorId": "/intelcpu/0/temperature/0", "Type": "Temperature", "Children": [] }
+          ]
+        },
+        {
+          "id": 13,
+          "Text": "Total Memory",
+          "Min": "",
+          "Value": "",
+          "Max": "",
+          "HardwareId": "/ram",
+          "Children": [
+            { "id": 14, "Text": "Memory", "Min": "", "Max": "", "Value": "37.5 %", "RawValue": "37.5", "SensorId": "/ram/load/0", "Type": "Load", "Children": [] },
+            { "id": 15, "Text": "Memory Used", "Min": "", "Max": "", "Value": "3.0 GB", "RawValue": "3.0", "SensorId": "/ram/data/0", "Type": "Data", "Children": [] },
+            { "id": 16, "Text": "Memory Available", "Min": "", "Max": "", "Value": "5.0 GB", "RawValue": "5.0", "SensorId": "/ram/data/1", "Type": "Data", "Children": [] }
+          ]
+        },
+        {
+          "id": 17,
+          "Text": "Samsung SSD 970 EVO 500GB",
+          "Min": "",
+          "Value": "",
+          "Max": "",
+          "HardwareId": "/nvme/0",
+          "Children": [
+            { "id": 18, "Text": "Temperature", "Min": "", "Max": "", "Value": "38.0 °C", "RawValue": "38.0", "SensorId": "/nvme/0/temperature/0", "Type": "Temperature", "Children": [] },
+            { "id": 19, "Text": "Used Space", "Min": "", "Max": "", "Value": "62.4 %", "RawValue": "62.4", "SensorId": "/nvme/0/load/0", "Type": "Load", "Children": [] },
+            { "id": 20, "Text": "Total Activity", "Min": "", "Max": "", "Value": "4.2 %", "RawValue": "4.2", "SensorId": "/nvme/0/load/1", "Type": "Load", "Children": [] },
+            { "id": 21, "Text": "Read Rate", "Min": "", "Max": "", "Value": "1048576.0 B/s", "RawValue": "1048576.0", "SensorId": "/nvme/0/throughput/0", "Type": "Throughput", "Children": [] },
+            { "id": 22, "Text": "Write Rate", "Min": "", "Max": "", "Value": "524288.0 B/s", "RawValue": "524288.0", "SensorId": "/nvme/0/throughput/1", "Type": "Throughput", "Children": [] }
+          ]
+        },
+        {
+          "id": 23,
+          "Text": "eth0",
+          "Min": "",
+          "Value": "",
+          "Max": "",
+          "HardwareId": "/nic/eth0",
+          "Children": [
+            { "id": 24, "Text": "Download Speed", "Min": "", "Max": "", "Value": "125000.0 B/s", "RawValue": "125000.0", "SensorId": "/nic/eth0/throughput/0", "Type": "Throughput", "Children": [] },
+            { "id": 25, "Text": "Upload Speed", "Min": "", "Max": "", "Value": "62500.0 B/s", "RawValue": "62500.0", "SensorId": "/nic/eth0/throughput/1", "Type": "Throughput", "Children": [] },
+            { "id": 26, "Text": "Data Downloaded", "Min": "", "Max": "", "Value": "12.5 GB", "RawValue": "12.5", "SensorId": "/nic/eth0/data/0", "Type": "Data", "Children": [] },
+            { "id": 27, "Text": "Data Uploaded", "Min": "", "Max": "", "Value": "3.25 GB", "RawValue": "3.25", "SensorId": "/nic/eth0/data/1", "Type": "Data", "Children": [] },
+            { "id": 28, "Text": "Network Utilization", "Min": "", "Max": "", "Value": "0.1 %", "RawValue": "0.1", "SensorId": "/nic/eth0/load/0", "Type": "Load", "Children": [] }
+          ]
+        },
+        {
+          "id": 29,
+          "Text": "nct6798",
+          "Min": "",
+          "Value": "",
+          "Max": "",
+          "HardwareId": "/lpc/nct6798/0",
+          "Children": [
+            { "id": 30, "Text": "fan1", "Min": "", "Max": "", "Value": "1240.0 RPM", "RawValue": "1240.0", "SensorId": "/lpc/nct6798/0/fan/0", "Type": "Fan", "Children": [] },
+            { "id": 31, "Text": "fan2", "Min": "", "Max": "", "Value": "0.0 RPM", "RawValue": "0.0", "SensorId": "/lpc/nct6798/0/fan/1", "Type": "Fan", "Children": [] }
+          ]
+        }
+      ]
+    }
+  ]
+}

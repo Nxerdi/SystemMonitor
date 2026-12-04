@@ -1,0 +1,8 @@
+[Unit]
+Description=Scan LAN for simultaneous IP claims every 30 seconds
+[Timer]
+OnBootSec=20
+OnUnitActiveSec=30
+AccuracySec=1
+[Install]
+WantedBy=timers.target

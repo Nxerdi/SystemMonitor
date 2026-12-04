@@ -1,0 +1,35 @@
+/gpu-amd/0/voltage/0	Voltage	GPU Core	0.000 V
+/gpu-amd/0/power/3	Power	GPU Package	15.0 W
+/gpu-amd/0/clock/0	Clock	GPU Core	0.0 MHz
+/gpu-amd/0/clock/2	Clock	GPU Memory	1740.0 MHz
+/gpu-amd/0/temperature/0	Temperature	GPU Core	49.0 °C
+/gpu-amd/0/temperature/7	Temperature	GPU Hot Spot	49.0 °C
+/gpu-amd/0/load/0	Load	GPU Core	0.0 %
+/gpu-amd/0/load/1	Load	GPU Memory	0.0 %
+/gpu-amd/0/load/2	Load	D3D 3D	0.1 %
+/gpu-amd/0/load/3	Load	D3D Compute 0	0.0 %
+/gpu-amd/0/load/4	Load	D3D Compute 1	0.0 %
+/gpu-amd/0/load/5	Load	D3D Compute 3	0.0 %
+/gpu-amd/0/load/6	Load	D3D Copy	0.0 %
+/gpu-amd/0/load/7	Load	D3D Copy	0.0 %
+/gpu-amd/0/load/8	Load	D3D High Priority 3D	0.0 %
+/gpu-amd/0/load/9	Load	D3D High Priority Compute	0.0 %
+/gpu-amd/0/load/10	Load	D3D Security 1	0.0 %
+/gpu-amd/0/load/11	Load	D3D Timer 0	0.0 %
+/gpu-amd/0/load/12	Load	D3D True Audio 0	0.0 %
+/gpu-amd/0/load/13	Load	D3D True Audio 1	0.0 %
+/gpu-amd/0/load/14	Load	D3D Video Codec 0	0.0 %
+/gpu-amd/0/load/15	Load	D3D Video Decode 1	0.0 %
+/gpu-amd/0/load/16	Load	D3D Video JPEG 0	0.0 %
+/gpu-amd/0/fan/0	Fan	GPU Fan	0 RPM
+/gpu-amd/0/control/0	Control	GPU Fan	0.0 %
+/gpu-amd/0/factor/0	Factor	Fullscreen FPS	0.000
+/gpu-amd/0/smalldata/0	SmallData	GPU Memory Used	437.0 MB
+/gpu-amd/0/smalldata/1	SmallData	GPU Memory Free	7739.0 MB
+/gpu-amd/0/smalldata/2	SmallData	GPU Memory Total	8176.0 MB
+/gpu-amd/0/smalldata/3	SmallData	D3D Dedicated Memory Used	437.1 MB
+/gpu-amd/0/smalldata/4	SmallData	D3D Dedicated Memory Free	7710.1 MB
+/gpu-amd/0/smalldata/5	SmallData	D3D Dedicated Memory Total	8147.2 MB
+/gpu-amd/0/smalldata/6	SmallData	D3D Shared Memory Used	157.7 MB
+/gpu-amd/0/smalldata/7	SmallData	D3D Shared Memory Free	7910.9 MB
+/gpu-amd/0/smalldata/8	SmallData	D3D Shared Memory Total	8068.6 MB

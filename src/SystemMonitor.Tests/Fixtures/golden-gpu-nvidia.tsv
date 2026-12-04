@@ -1,0 +1,37 @@
+/gpu-nvidia/0/temperature/0	Temperature	GPU Core	41
+/gpu-nvidia/0/clock/0	Clock	GPU Core	577
+/gpu-nvidia/0/clock/4	Clock	GPU Memory	810
+/gpu-nvidia/0/fan/1	Fan	GPU Fan 1	0
+/gpu-nvidia/0/fan/2	Fan	GPU Fan 2	0
+/gpu-nvidia/0/control/1	Control	GPU Fan 1	0
+/gpu-nvidia/0/control/2	Control	GPU Fan 2	0
+/gpu-nvidia/0/load/0	Load	GPU Core	23
+/gpu-nvidia/0/load/1	Load	GPU Memory Controller	23
+/gpu-nvidia/0/load/2	Load	GPU Video Engine	0
+/gpu-nvidia/0/load/3	Load	GPU Bus	0
+/gpu-nvidia/0/load/4	Load	GPU Power	14.713000297546387
+/gpu-nvidia/0/load/5	Load	GPU Board Power	14.704000473022461
+/gpu-nvidia/0/voltage/0	Voltage	GPU Core Voltage	0.643750011920929
+/gpu-nvidia/0/smalldata/3	SmallData	D3D Dedicated Memory Used	1643.44140625
+/gpu-nvidia/0/smalldata/4	SmallData	D3D Shared Memory Used	114.43359375
+/gpu-nvidia/0/load/7	Load	D3D 3D	14.341765403747559
+/gpu-nvidia/0/load/15	Load	D3D Overlay	0
+/gpu-nvidia/0/load/18	Load	D3D Video Decode	0
+/gpu-nvidia/0/load/8	Load	D3D Copy	0
+/gpu-nvidia/0/load/9	Load	D3D Copy	0.09096546471118927
+/gpu-nvidia/0/load/16	Load	D3D Security	0
+/gpu-nvidia/0/load/19	Load	D3D Video Encode	0
+/gpu-nvidia/0/load/14	Load	D3D Optical Flow Accelerator 0	0
+/gpu-nvidia/0/load/17	Load	D3D VR	0
+/gpu-nvidia/0/load/10	Load	D3D Copy	0.49043023586273193
+/gpu-nvidia/0/load/11	Load	D3D Copy	0
+/gpu-nvidia/0/load/12	Load	D3D Copy	0
+/gpu-nvidia/0/load/13	Load	D3D Copy	0
+/gpu-nvidia/0/temperature/2	Temperature	GPU Hot Spot	51.78125
+/gpu-nvidia/0/smalldata/2	SmallData	GPU Memory Total	12288
+/gpu-nvidia/0/smalldata/0	SmallData	GPU Memory Free	10477
+/gpu-nvidia/0/smalldata/1	SmallData	GPU Memory Used	1810
+/gpu-nvidia/0/load/3	Load	GPU Memory	14.730422019958496
+/gpu-nvidia/0/power/0	Power	GPU Package	25.47599983215332
+/gpu-nvidia/0/throughput/0	Throughput	GPU PCIe Rx	13949952
+/gpu-nvidia/0/throughput/1	Throughput	GPU PCIe Tx	4749312

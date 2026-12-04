@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- Консольное приложение: запускается как служба Windows или из консоли; окна, трея и WebView2 нет вовсе. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>SystemMonitor.Server</RootNamespace>
+    <AssemblyName>SystemMonitor.Server</AssemblyName>
+    <Version>1.2.3</Version>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile Condition="'$(Configuration)' == 'Release'">true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+    <PackageReference Include="System.Management" Version="10.0.2" />
+  </ItemGroup>
+
+  <!--
+    Общий код датчиков подключён ссылками на файлы основного приложения — копий нет, правка в одном месте
+    действует на оба. В сервер НЕ входят: LibreHardwareMonitor, WinForms, WebView2, оверлей, FPS (ETW).
+  -->
+  <ItemGroup>
+    <Compile Include="..\SystemMonitor\Hardware\IHardwareSource.cs" Link="Shared\Hardware\IHardwareSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\SmProtocol.cs" Link="Shared\Hardware\SmProtocol.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\Smart\AtaSmart.cs;..\SystemMonitor\Hardware\Smart\WindowsAtaReader.cs;..\SystemMonitor\Models\SmartModels.cs;..\SystemMonitor\Monitoring\StorageIds.cs" Link="Shared\Smart\%(Filename)%(Extension)" />
+    <Compile Include="..\SystemMonitor\Hardware\CompositeSource.cs" Link="Shared\Hardware\CompositeSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\NativeMemory.cs" Link="Shared\Hardware\NativeMemory.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\NetworkMetaKeys.cs" Link="Shared\Hardware\NetworkMetaKeys.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\MockHardwareSource.cs" Link="Shared\Hardware\MockHardwareSource.cs" />
+    <Compile Include="..\SystemMonitor\Hardware\Native\**\*.cs" Link="Shared\Hardware\Native\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\SystemMonitor\Services\AppLog.cs" Link="Shared\Services\AppLog.cs" />
+    <Compile Include="..\SystemMonitor\Services\CumulativeRateTracker.cs" Link="Shared\Services\CumulativeRateTracker.cs" />
+    <EmbeddedResource Include="..\SystemMonitor\Hardware\Native\Pawn\Blobs\*.bin" LogicalName="Pawn.%(Filename)%(Extension)" Link="Shared\Blobs\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SystemMonitor.Server.Tests" />
+  </ItemGroup>
+
+</Project>

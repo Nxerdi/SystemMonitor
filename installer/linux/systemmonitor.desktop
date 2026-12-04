@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=System Monitor
+GenericName=Hardware Monitor
+Comment=Мониторинг датчиков и нагрузки компьютера
+Comment[en]=Hardware sensors and system load monitor
+Exec=systemmonitor
+Icon=systemmonitor
+Terminal=false
+Categories=System;Monitor;
+Keywords=monitor;sensors;temperature;cpu;gpu;fan;мониторинг;датчики;температура;
+StartupNotify=false

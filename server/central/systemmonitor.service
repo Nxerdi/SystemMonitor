@@ -1,0 +1,25 @@
+[Unit]
+Description=System Monitor central dashboard and alerts
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=systemmonitor
+Group=systemmonitor
+WorkingDirectory=/opt/systemmonitor
+Environment=HOME=/var/lib/systemmonitor
+Environment=XDG_STATE_HOME=/var/lib/systemmonitor/state
+Environment=SM_CENTRAL_CONFIG=/etc/systemmonitor/central.json
+Environment=SM_INCIDENT_DB=/var/lib/systemmonitor/incidents.db
+Environment=SM_TELEGRAM_TOKEN_FILE=/etc/systemmonitor/telegram.token
+Environment=SM_CENTRAL_AUTH_REQUIRED=1
+ExecStart=/opt/systemmonitor/systemmonitor --config /etc/systemmonitor/config.json --no-browser
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/systemmonitor /etc/systemmonitor
+MemoryMax=768M
+[Install]
+WantedBy=multi-user.target

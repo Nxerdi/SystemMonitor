@@ -1,0 +1,17 @@
+[Unit]
+Description=System Monitor read-only ARP conflict discovery
+After=network-online.target
+[Service]
+EnvironmentFile=-/etc/default/systemmonitor-arp
+Type=oneshot
+User=systemmonitor
+Group=systemmonitor
+ExecStart=/usr/bin/python3 /usr/local/lib/systemmonitor/arp-snapshot.py
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/systemmonitor
+TimeoutStartSec=25

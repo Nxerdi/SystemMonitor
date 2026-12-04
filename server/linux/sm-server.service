@@ -1,0 +1,27 @@
+[Unit]
+Description=System Monitor SM v1 server for Linux
+After=network.target
+
+[Service]
+Type=simple
+User=sm-server
+Group=sm-server
+ExecStart=/usr/bin/python3 /opt/sm-server/sm-server.py --config /etc/sm-server/server.json
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

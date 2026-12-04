@@ -1,0 +1,71 @@
+/lpc/nct6686d/0/control/0	Control	CPU Fan	38
+/lpc/nct6686d/0/control/1	Control	Pump Fan	60
+/lpc/nct6686d/0/control/2	Control	System Fan #1	72
+/lpc/nct6686d/0/control/3	Control	System Fan #2	30
+/lpc/nct6686d/0/control/4	Control	System Fan #3	72
+/lpc/nct6686d/0/control/5	Control	System Fan #4	30
+/lpc/nct6686d/0/control/6	Control	System Fan #5	0
+/lpc/nct6686d/0/control/7	Control	System Fan #6	0
+/lpc/nct6686d/0/voltage/0	Voltage	+12V	0
+/lpc/nct6686d/0/voltage/1	Voltage	+5V	0
+/lpc/nct6686d/0/voltage/2	Voltage	Vcore	0
+/lpc/nct6686d/0/voltage/3	Voltage	Voltage #1	0
+/lpc/nct6686d/0/voltage/4	Voltage	DIMM	0
+/lpc/nct6686d/0/voltage/5	Voltage	CPU I/O	0
+/lpc/nct6686d/0/voltage/6	Voltage	CPU System Agent	0
+/lpc/nct6686d/0/voltage/7	Voltage	Voltage #2	0
+/lpc/nct6686d/0/voltage/8	Voltage	AVCC3	0
+/lpc/nct6686d/0/voltage/9	Voltage	CPU Termination	1.055999994277954
+/lpc/nct6686d/0/voltage/10	Voltage	VRef	0.04800000041723251
+/lpc/nct6686d/0/voltage/11	Voltage	VSB	3.4240002632141113
+/lpc/nct6686d/0/voltage/12	Voltage	AVSB	3.4240002632141113
+/lpc/nct6686d/0/voltage/13	Voltage	CMOS Battery	3.1680002212524414
+/lpc/nct6686d/0/temperature/0	Temperature	CPU	50.5
+/lpc/nct6686d/0/temperature/1	Temperature	System	39
+/lpc/nct6686d/0/temperature/2	Temperature	VRM MOS	45.5
+/lpc/nct6686d/0/temperature/3	Temperature	PCH	0
+/lpc/nct6686d/0/temperature/4	Temperature	CPU Socket	87
+/lpc/nct6686d/0/temperature/5	Temperature	PCIe x1	63
+/lpc/nct6686d/0/temperature/6	Temperature	M2 #1	63
+/lpc/nct6686d/0/fan/0	Fan	CPU Fan	0
+/lpc/nct6686d/0/fan/1	Fan	Pump Fan	0
+/lpc/nct6686d/0/fan/2	Fan	System Fan #1	2696
+/lpc/nct6686d/0/fan/3	Fan	System Fan #2	2348
+/lpc/nct6686d/0/fan/4	Fan	System Fan #3	0
+/lpc/nct6686d/0/fan/5	Fan	System Fan #4	2424
+/lpc/nct6686d/0/fan/6	Fan	System Fan #5	0
+/lpc/nct6686d/0/fan/7	Fan	System Fan #6	0
+/lpc/nct6796dr/0/control/0	Control	Fan #1	60
+/lpc/nct6796dr/0/control/1	Control	Fan #2	60
+/lpc/nct6796dr/0/control/2	Control	Fan #3	30.19607925415039
+/lpc/nct6796dr/0/control/3	Control	Fan #4	30.19607925415039
+/lpc/nct6796dr/0/control/4	Control	Fan #5	30.19607925415039
+/lpc/nct6796dr/0/control/5	Control	Fan #6	30.19607925415039
+/lpc/nct6796dr/0/control/6	Control	Fan #7	60
+/lpc/nct6796dr/0/voltage/0	Voltage	Vcore	3.5999999046325684
+/lpc/nct6796dr/0/voltage/1	Voltage	Voltage #2	0.8160000443458557
+/lpc/nct6796dr/0/voltage/2	Voltage	AVCC	3.4240002632141113
+/lpc/nct6796dr/0/voltage/3	Voltage	+3.3V	3.328000068664551
+/lpc/nct6796dr/0/voltage/4	Voltage	Voltage #5	1.0640000104904175
+/lpc/nct6796dr/0/voltage/5	Voltage	Voltage #6	0.13600000739097595
+/lpc/nct6796dr/0/voltage/6	Voltage	Voltage #7	0.12000000476837158
+/lpc/nct6796dr/0/voltage/7	Voltage	+3V Standby	3.4240002632141113
+/lpc/nct6796dr/0/voltage/8	Voltage	CMOS Battery	3.184000253677368
+/lpc/nct6796dr/0/voltage/10	Voltage	Voltage #11	0.0560000017285347
+/lpc/nct6796dr/0/voltage/11	Voltage	Voltage #12	0.0560000017285347
+/lpc/nct6796dr/0/voltage/12	Voltage	Voltage #13	1.0080000162124634
+/lpc/nct6796dr/0/voltage/13	Voltage	Voltage #14	0.14400000870227814
+/lpc/nct6796dr/0/voltage/14	Voltage	Voltage #15	0.5840000510215759
+/lpc/nct6796dr/0/temperature/1	Temperature	Temperature #1	37
+/lpc/nct6796dr/0/temperature/2	Temperature	Temperature #2	121
+/lpc/nct6796dr/0/temperature/3	Temperature	Temperature #3	112
+/lpc/nct6796dr/0/temperature/4	Temperature	Temperature #4	115
+/lpc/nct6796dr/0/temperature/5	Temperature	Temperature #5	116
+/lpc/nct6796dr/0/temperature/6	Temperature	Temperature #6	51
+/lpc/nct6796dr/0/fan/0	Fan	Fan #1	0
+/lpc/nct6796dr/0/fan/1	Fan	Fan #2	0
+/lpc/nct6796dr/0/fan/2	Fan	Fan #3	0
+/lpc/nct6796dr/0/fan/3	Fan	Fan #4	0
+/lpc/nct6796dr/0/fan/4	Fan	Fan #5	0
+/lpc/nct6796dr/0/fan/5	Fan	Fan #6	0
+/lpc/nct6796dr/0/fan/6	Fan	Fan #7	0

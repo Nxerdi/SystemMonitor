@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Тесты Linux-сборки. Платформо-нейтральные: идут и на Windows-хосте, и в настоящем Linux (dotnet test внутри WSL). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>SystemMonitor.Linux.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.11" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SystemMonitor.Linux\SystemMonitor.Linux.csproj" />
+  </ItemGroup>
+
+  <!-- тесты источника датчиков и SMART живут рядом с остальными тестами приложения (идут на Windows), но здесь
+       гоняются ещё и в настоящем Linux: пути, двоеточия в именах sysfs, права доступа -->
+  <ItemGroup>
+    <Compile Include="..\SystemMonitor.Tests\LinuxHardwareTests.cs" Link="Shared\LinuxHardwareTests.cs" />
+    <Compile Include="..\SystemMonitor.Tests\SmartctlTests.cs" Link="Shared\SmartctlTests.cs" />
+    <None Include="..\SystemMonitor.Tests\TestData\smartctl\*.json" Link="TestData\smartctl\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
